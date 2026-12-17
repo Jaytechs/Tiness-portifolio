@@ -22,7 +22,7 @@ export const NAV_LINKS = [
 export const SECTION_IDS = ['home', 'about', 'work', 'skills', 'references', 'contact'];
 
 export const HERO = {
-  eyebrow: "Hello, I'm Tyness",
+  eyebrow: "Hello, I'm Tiness",
   titleLines: ['ICT support,', 'operations and', 'data — handled'],
   titleAccent: 'properly.',
   body:
