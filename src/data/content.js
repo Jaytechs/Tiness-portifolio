@@ -29,7 +29,7 @@ export const HERO = {
     'Computer Engineering graduate from The Copperbelt University with practical experience in campus ICT support, records management and data handling. Based in Lusaka and open to graduate roles.',
   cta: { label: 'See my experience', href: '#work' },
   image: heroImg,
-  alt: 'Tyness sitting in an armchair',
+  alt: 'Tiness sitting in an armchair',
   script: ['Attention to detail', 'Always trustworthy'],
 };
 

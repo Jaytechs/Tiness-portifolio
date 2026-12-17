@@ -389,7 +389,7 @@ button { font: inherit; color: inherit; }
   }
 }
 
-/* Tyness additions */
+/* Tiness additions */
 .hero__media img { mask-image: none; border-radius: 6px; object-position: 50% 30%; }
 .about__aside { display: grid; gap: 28px; align-content: start; }
 .about__label {

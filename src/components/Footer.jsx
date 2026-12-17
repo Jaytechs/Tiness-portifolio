@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer__inner">
-        <p>© {new Date().getFullYear()} Tyness Kamwela. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Tiness Kamwela. All rights reserved.</p>
         <ul>
           {SOCIALS.map((social) => (
             <li key={social.label}>
