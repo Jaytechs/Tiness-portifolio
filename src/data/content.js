@@ -136,7 +136,7 @@ export const ABOUT = {
   titleAccent: 'others skip.',
   body:
     'I graduated from The Copperbelt University with practical experience in campus ICT support, records management and data entry at HELSB, as well as a final-year system design for border identity verification. I am seeking a graduate role in ICT support, operations or data where accuracy and reliable service are important.',
-  imageA: { src: profileImg, alt: 'Tyness reading a book in a red armchair' },
+  imageA: { src: profileImg, alt: 'Tiness reading a book in a red armchair' },
   imageB: { src: aboutNotes, alt: 'Notebook, pen and dried roses on a desk' },
   cta: { label: 'Get in touch', href: '#contact' },
 };
@@ -203,21 +203,21 @@ export const SKILL_TAGS = [
 export const TESTIMONIALS = [
   {
     quote:
-      'Tyness remains calm when there are many tasks. She prioritises correctly, documents each fix and provides updates without needing reminders.',
+      'Tiness remains calm when there are many tasks. She prioritises correctly, documents each fix and provides updates without needing reminders.',
     name: 'Prof. Josephat Kalezhi',
     role: 'Dean, School of ICT, Copperbelt University',
     avatar: avatar1,
   },
   {
     quote:
-      'Tyness is reliable with equipment and careful with records. She completed deployments correctly and kept the inventory up to date.',
+      'Tiness is reliable with equipment and careful with records. She completed deployments correctly and kept the inventory up to date.',
     name: 'Mr. Vincent Mukamba',
     role: 'Senior ICT Operations Officer, Copperbelt University',
     avatar: avatar1,
   },
   {
     quote:
-      'Tyness works well in a team and follows instructions without losing important details. I would happily work with her again.',
+      'Tiness works well in a team and follows instructions without losing important details. I would happily work with her again.',
     name: 'Mrs. Felistus Kalumba Bwalya',
     role: 'Director — ICT, Copperbelt University',
     avatar: avatar1,

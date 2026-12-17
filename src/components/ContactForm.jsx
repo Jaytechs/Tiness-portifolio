@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { EASE } from './ui.jsx';
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { EASE } from "./ui.jsx";
 
-const ENDPOINT = `https://formspree.io/f/${import.meta.env.VITE_FORMSPREE_ID ?? 'yourFormspreeFormId'}`;
+const ENDPOINT = `https://formspree.io/f/${import.meta.env.VITE_FORMSPREE_ID ?? "yourFormspreeFormId"}`;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const EMPTY = { name: '', email: '', role: '', message: '', company: '' };
+const EMPTY = { name: "", email: "", role: "", message: "", company: "" };
 
 export default function ContactForm() {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle');
+  const [status, setStatus] = useState("idle");
 
   const update = (field) => (event) => {
     setValues((v) => ({ ...v, [field]: event.target.value }));
@@ -19,9 +19,11 @@ export default function ContactForm() {
 
   const validate = () => {
     const next = {};
-    if (values.name.trim().length < 2) next.name = 'Tell me your name.';
-    if (!EMAIL_RE.test(values.email)) next.email = 'A valid email so I can reply.';
-    if (values.message.trim().length < 12) next.message = 'A sentence or two about the role or opportunity.';
+    if (values.name.trim().length < 2) next.name = "Tell me your name.";
+    if (!EMAIL_RE.test(values.email))
+      next.email = "A valid email so I can reply.";
+    if (values.message.trim().length < 12)
+      next.message = "A sentence or two about the role or opportunity.";
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -33,11 +35,14 @@ export default function ContactForm() {
       return;
     }
 
-    setStatus('sending');
+    setStatus("sending");
     try {
       const response = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
           name: values.name,
           email: values.email,
@@ -48,15 +53,15 @@ export default function ContactForm() {
         }),
       });
 
-      if (!response.ok) throw new Error('Request failed');
-      setStatus('sent');
+      if (!response.ok) throw new Error("Request failed");
+      setStatus("sent");
       setValues(EMPTY);
     } catch {
-      setStatus('error');
+      setStatus("error");
     }
   };
 
-  if (status === 'sent') {
+  if (status === "sent") {
     return (
       <motion.div
         className="form form--sent"
@@ -70,7 +75,11 @@ export default function ContactForm() {
         </span>
         <h3>Message sent</h3>
         <p>Thanks I read every one. You’ll hear back within 48 hours.</p>
-        <button type="button" className="text-link" onClick={() => setStatus('idle')}>
+        <button
+          type="button"
+          className="text-link"
+          onClick={() => setStatus("idle")}
+        >
           Send another
         </button>
       </motion.div>
@@ -87,9 +96,9 @@ export default function ContactForm() {
           type="text"
           autoComplete="name"
           value={values.name}
-          onChange={update('name')}
+          onChange={update("name")}
           aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? 'err-name' : undefined}
+          aria-describedby={errors.name ? "err-name" : undefined}
         />
         {errors.name && (
           <p className="field__error" id="err-name">
@@ -106,9 +115,9 @@ export default function ContactForm() {
           type="email"
           autoComplete="email"
           value={values.email}
-          onChange={update('email')}
+          onChange={update("email")}
           aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? 'err-email' : undefined}
+          aria-describedby={errors.email ? "err-email" : undefined}
         />
         {errors.email && (
           <p className="field__error" id="err-email">
@@ -119,7 +128,12 @@ export default function ContactForm() {
 
       <div className="field">
         <label htmlFor="cf-role">Role type (optional)</label>
-        <select id="cf-role" name="role" value={values.role} onChange={update('role')}>
+        <select
+          id="cf-role"
+          name="role"
+          value={values.role}
+          onChange={update("role")}
+        >
           <option value="">Select an option</option>
           <option value="Graduate programme">Graduate programme</option>
           <option value="Internship">Internship</option>
@@ -136,9 +150,9 @@ export default function ContactForm() {
           name="message"
           rows="4"
           value={values.message}
-          onChange={update('message')}
+          onChange={update("message")}
           aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? 'err-message' : undefined}
+          aria-describedby={errors.message ? "err-message" : undefined}
         />
         {errors.message && (
           <p className="field__error" id="err-message">
@@ -155,18 +169,22 @@ export default function ContactForm() {
         autoComplete="off"
         aria-hidden="true"
         value={values.company}
-        onChange={update('company')}
+        onChange={update("company")}
       />
 
       <div className="form__foot">
-        <button type="submit" className="pill pill--solid" disabled={status === 'sending'}>
-          <span>{status === 'sending' ? 'Sending…' : 'Send message'}</span>
+        <button
+          type="submit"
+          className="pill pill--solid"
+          disabled={status === "sending"}
+        >
+          <span>{status === "sending" ? "Sending…" : "Send message"}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true" className="pill__arrow">
             <path d="M4 12h15M13 6l6 6-6 6" />
           </svg>
         </button>
         <AnimatePresence>
-          {status === 'error' && (
+          {status === "error" && (
             <motion.p
               className="form__error"
               role="alert"

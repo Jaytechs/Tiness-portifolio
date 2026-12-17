@@ -1,7 +1,13 @@
-import { ABOUT, CREDENTIALS, EDUCATION, SERVICES, SKILL_TAGS } from '../data/content.js';
-import { Icon, Pill, Sparkle } from './ui.jsx';
-import Reveal from './Reveal.jsx';
-import useSectionNav from '../hooks/useSectionNav.js';
+import {
+  ABOUT,
+  CREDENTIALS,
+  EDUCATION,
+  SERVICES,
+  SKILL_TAGS,
+} from "../data/content.js";
+import { Icon, Pill, Sparkle } from "./ui.jsx";
+import Reveal from "./Reveal.jsx";
+import useSectionNav from "../hooks/useSectionNav.js";
 
 export default function About() {
   const onSectionClick = useSectionNav();
@@ -10,8 +16,18 @@ export default function About() {
     <section className="about" id="about">
       <div className="wrap about__grid">
         <Reveal className="about__collage">
-          <img className="about__img about__img--a" src={ABOUT.imageA.src} alt={ABOUT.imageA.alt} loading="lazy" />
-          <img className="about__img about__img--b" src={ABOUT.imageB.src} alt={ABOUT.imageB.alt} loading="lazy" />
+          <img
+            className="about__img about__img--a"
+            src={ABOUT.imageA.src}
+            alt={ABOUT.imageA.alt}
+            loading="lazy"
+          />
+          <img
+            className="about__img about__img--b"
+            src={ABOUT.imageB.src}
+            alt={ABOUT.imageB.alt}
+            loading="lazy"
+          />
           <Sparkle className="about__spark" />
         </Reveal>
 
@@ -28,7 +44,11 @@ export default function About() {
             {ABOUT.body}
           </Reveal>
           <Reveal delay={0.15}>
-            <Pill href="/#contact" variant="outline" onClick={(e) => onSectionClick(e, '#contact')}>
+            <Pill
+              href="/#contact"
+              variant="outline"
+              onClick={(e) => onSectionClick(e, "#contact")}
+            >
               {ABOUT.cta.label}
             </Pill>
           </Reveal>
@@ -60,7 +80,12 @@ export default function About() {
 
           <ul className="about__services">
             {SERVICES.map((service, i) => (
-              <Reveal as="li" className="service" key={service.title} delay={i * 0.06}>
+              <Reveal
+                as="li"
+                className="service"
+                key={service.title}
+                delay={i * 0.06}
+              >
                 <span className="service__icon">
                   <Icon name={service.icon} />
                 </span>
