@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { EASE } from "./ui.jsx";
 
-const ENDPOINT = `https://formspree.io/f/${import.meta.env.VITE_FORMSPREE_ID ?? "yourFormspreeFormId"}`;
+const ENDPOINT = `https://formspree.io/f/${import.meta.env.VITE_FORMSPREE_ID ?? "xeakzypz"}`;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const EMPTY = { name: "", email: "", role: "", message: "", company: "" };
